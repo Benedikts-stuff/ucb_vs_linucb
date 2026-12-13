@@ -99,3 +99,41 @@ def run_movielens_experiment(
         results['UCB'].append(run_offline_replay(ucb, df, feature_cols))
         results['LinUCB'].append(run_offline_replay(linucb, df, feature_cols))
     return results
+
+
+def final_value_stats(results: Results) -> dict[str, dict[str, float]]:
+    """Mean and std (np.std, ddof=0) over seeds of the last value of each run."""
+    return {
+        algorithm: {
+            'mean': float(np.mean([run[-1] for run in runs])),
+            'std': float(np.std([run[-1] for run in runs])),
+        }
+        for algorithm, runs in results.items()
+    }
+
+
+def results_to_arrays(
+    problem: SyntheticProblem,
+    results_noncontextual: Results,
+    results_contextual: Results,
+    beta_histories: list[NDArray[np.float64]],
+    results_movielens: Results | None = None,
+) -> dict[str, NDArray[np.float64]]:
+    """Flatten all curves into ``{'exp1/UCB/0': array, ...}`` for ``np.savez``.
+
+    Keys: ``exp1`` non-contextual, ``exp2`` contextual, ``exp3`` MovieLens,
+    ``beta/<seed>``, plus ``arm_means`` and ``true_theta``.
+    """
+    experiments = [('exp1', results_noncontextual), ('exp2', results_contextual)]
+    if results_movielens is not None:
+        experiments.append(('exp3', results_movielens))
+    arrays = {}
+    for name, results in experiments:
+        for algorithm, runs in results.items():
+            for seed, run in enumerate(runs):
+                arrays[f'{name}/{algorithm}/{seed}'] = np.asarray(run)
+    for seed, beta in enumerate(beta_histories):
+        arrays[f'beta/{seed}'] = np.asarray(beta)
+    arrays['arm_means'] = problem.arm_means
+    arrays['true_theta'] = problem.true_theta
+    return arrays
