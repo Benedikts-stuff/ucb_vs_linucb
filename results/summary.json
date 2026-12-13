@@ -1,0 +1,69 @@
+{
+  "config": {
+    "seeds": 20,
+    "rounds": 5000,
+    "n_arms": 20,
+    "dim": 30,
+    "problem_seed": 42,
+    "best_arm": 10
+  },
+  "noncontextual": {
+    "metric": "cumulative regret after the last round; mean and std over seeds",
+    "UCB": {
+      "mean": 893.2595451624729,
+      "std": 8.900493504465082
+    },
+    "LinUCB": {
+      "mean": 1709.036746638798,
+      "std": 12.086217013119219
+    }
+  },
+  "contextual": {
+    "metric": "cumulative regret after the last round; mean and std over seeds",
+    "UCB": {
+      "mean": 838.6967009762315,
+      "std": 6.455763064917093
+    },
+    "LinUCB": {
+      "mean": 469.59767979059336,
+      "std": 21.333951483280114
+    }
+  },
+  "beta_t_seed0": {
+    "first": 5.127274207371302,
+    "last": 37.09843656894637
+  },
+  "movielens": {
+    "metric": "cumulative average reward over the retained events after the last event; mean and std over seeds",
+    "UCB": {
+      "mean": 0.8340233825831895,
+      "std": 0.007240120735668166,
+      "retained_events": {
+        "mean": 2573.35,
+        "min": 2498,
+        "max": 2624
+      }
+    },
+    "LinUCB": {
+      "mean": 0.8319847754490042,
+      "std": 0.005582274935467195,
+      "retained_events": {
+        "mean": 2625.8,
+        "min": 2505,
+        "max": 2710
+      }
+    },
+    "data": {
+      "logged_ratings": 52041,
+      "features": 30,
+      "global_positive_rate": 0.8071712688072865,
+      "best_movie_positive_rate": 0.8989657915672236,
+      "worst_movie_positive_rate": 0.6474550898203593,
+      "ratings_per_movie": {
+        "min": 2278,
+        "max": 3428
+      }
+    }
+  },
+  "runtime_seconds": 173.3
+}
