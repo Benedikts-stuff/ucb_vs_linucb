@@ -172,15 +172,14 @@ def run_offline_replay(bandit: Bandit, df: pd.DataFrame, feature_cols: list[str]
     ndarray of shape (n_retained,)
         Cumulative average reward over the retained events.
     """
-    df_shuffled = df.sample(frac=1).reset_index(drop=True)
+    shuffled = df.sample(frac=1).reset_index(drop=True)
+    logged_arms = shuffled['Arm'].to_numpy(dtype=int)
+    logged_rewards = shuffled['Reward'].to_numpy(dtype=float)
+    contexts = np.ascontiguousarray(shuffled[feature_cols].to_numpy(dtype=float))
 
     history_rewards = []
 
-    for idx, row in df_shuffled.iterrows():
-        logged_arm = int(row['Arm'])
-        logged_reward = row['Reward']
-        context = row[feature_cols].values.astype(float)
-
+    for logged_arm, logged_reward, context in zip(logged_arms, logged_rewards, contexts):
         chosen_arm = bandit.select_arm(context)
 
         if chosen_arm == logged_arm:
