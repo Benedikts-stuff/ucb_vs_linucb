@@ -28,10 +28,10 @@ N_SEEDS, N_ROUNDS = 2, 300
 
 
 def _run_all():
-    arm_means, _, true_theta = make_synthetic_problem(20, 30, seed=42)
-    noncontextual = run_noncontextual_experiment(arm_means, true_theta, N_SEEDS, N_ROUNDS)
-    contextual, betas = run_contextual_experiment(arm_means, true_theta, N_SEEDS, N_ROUNDS)
-    arrays = {"arm_means": arm_means, "true_theta": np.asarray(true_theta)}
+    problem = make_synthetic_problem(n_arms=20, dim=30, seed=42)
+    noncontextual = run_noncontextual_experiment(problem, N_SEEDS, N_ROUNDS, progress=False)
+    contextual, betas = run_contextual_experiment(problem, N_SEEDS, N_ROUNDS, progress=False)
+    arrays = {"arm_means": problem.arm_means, "true_theta": problem.true_theta}
     for name, results in (("exp1", noncontextual), ("exp2", contextual)):
         for algorithm, runs in results.items():
             for seed, run in enumerate(runs):
