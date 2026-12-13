@@ -107,7 +107,7 @@ ucb_vs_linucb/
 experiment.ipynb   the same pipeline as a notebook
 figures/           paper figures (PDF); archive/ holds two earlier variants the code no longer produces
 results/           summary.json of the full run
-tests/             golden-master, unit and CLI tests
+tests/             golden-master, unit, CLI and MovieLens regression tests
 data/              MovieLens 1M (not included, see Quickstart)
 ```
 
