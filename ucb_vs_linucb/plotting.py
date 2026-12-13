@@ -166,7 +166,7 @@ def plot_movie_baselines(df: pd.DataFrame, filename: str | None = None, show: bo
     bars = ax.bar(range(len(movie_stats)), movie_stats['mean'], alpha=0.85, color=primary_color, linewidth=0)
 
     ax.set_xlabel(r'Movies sorted by global rating', fontsize=18, labelpad=10)
-    ax.set_ylabel('Share with Rating $\ge 4$', fontsize=18, labelpad=10)
+    ax.set_ylabel(r'Share with Rating $\ge 4$', fontsize=18, labelpad=10)
 
     ax.set_xticks(range(len(movie_stats)))
     ax.set_xticklabels([f"{i+1}" for i in range(len(movie_stats))], fontsize=12)
